@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0; padding: 0; height: 100vh;
+            display: flex; justify-content: center; align-items: flex-end;
+            background: #1a1a1a; /* Fundo escuro para teste */
+            font-family: 'Georgia', serif;
+        }
+        #container {
+            width: 80%; background: rgba(0,0,0,0.8);
+            padding: 40px; border-radius: 20px;
+            border-bottom: 5px solid #d4af37;
+            text-align: center; color: white;
+            transition: opacity 1s; opacity: 0;
+            margin-bottom: 50px;
+        }
+        .visivel { opacity: 1 !important; }
+        h1 { color: #d4af37; font-size: 24px; }
+        p { font-size: 30px; font-style: italic; }
+        button {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            padding: 20px; background: #d4af37; color: white; border: none;
+            border-radius: 10px; cursor: pointer; z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="btn" onclick="iniciar()">CLIQUE PARA INICIAR O CANAL</button>
+
+    <div id="container">
+        <h1 id="titulo"></h1>
+        <p id="texto"></p>
+    </div>
+
+    <script>
+        // Dados diretos no código para evitar erro 404
+        const oracoes = [
+            { "t": "Salmo 23", "m": "O Senhor é o meu pastor, nada me faltará." },
+            { "t": "Pai Nosso", "m": "Pai nosso que estais nos céus..." },
+            { "t": "Gratidão", "m": "Obrigado Senhor por mais um dia de vida." }
+        ];
+
+        let i = 0;
+
+        function iniciar() {
+            document.getElementById('btn').style.display = 'none';
+            mostrar();
+        }
+
+        function mostrar() {
+            const div = document.getElementById('container');
+            div.classList.remove('visivel');
+
+            setTimeout(() => {
+                document.getElementById('titulo').innerText = oracoes[i].t;
+                document.getElementById('texto').innerText = oracoes[i].m;
+                div.classList.add('visivel');
+                
+                i = (i + 1) % oracoes.length;
+                setTimeout(mostrar, 5000); // Muda a cada 5 segundos
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
